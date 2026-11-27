@@ -1,0 +1,5 @@
+# Dữ liệu thô tải về (rất lớn, tạo lại được bằng pipeline)
+data/
+*.pyc
+__pycache__/
+.DS_Store

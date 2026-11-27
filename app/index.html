@@ -1,0 +1,254 @@
+<title>Engineering Professional Dictionary</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-work: a professional reference tool used daily by engineers
+   IDEA an engineering datasheet: each entry is a spec sheet with a title block, domain codes and tolerances
+   PICTURE the live entry sheet itself, drawn large under the search bar
+   COLOUR oxford blue band #0b1f4b, white sheet, magenta #e0115f marks the Vietnamese equivalent; night #070f26
+   TYPE Red Hat Display 700/800 + Red Hat Text
+   LAYOUT laptop: blue band with search + domain codes, then sheet (2/3) beside side panel (1/3); phone: band, sheet, panel stacked */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--sheet:light-dark(#ffffff,#0f1b3d);--ink:light-dark(#0b1630,#e8ecf7);--mute:light-dark(#4a5677,#a7b1cc);--line:light-dark(#d5dbe8,#24325c);--band:#0b1f4b;--bandink:#ffffff;--acc:light-dark(#c70d52,#ff4f8b);--accbg:light-dark(#fde7ef,#3a1027);--chip:light-dark(#e3e8f3,#1a2850)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:800 clamp(24px,3.4vw,36px)/1.05 "Red Hat Display",sans-serif;letter-spacing:-.02em;margin:0}
+h1 span{font-weight:500;opacity:.75}
+.stat{font-size:14px;opacity:.8}
+.search{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.search input{flex:1 1 260px;font:500 18px "Red Hat Text",sans-serif;padding:13px 16px;border-radius:10px;border:2px solid transparent;background:#fff;color:#0b1630;outline:none}
+.search input:focus{border-color:#ff4f8b}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{font:500 14px "Red Hat Text",sans-serif;color:#fff;background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:#fff;color:#0b1f4b}
+.doms{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.doms button{font:500 13.5px "Red Hat Text",sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:999px;cursor:pointer;min-height:36px}
+.doms button b{font-family:"Red Hat Display";font-weight:800;margin-right:5px;opacity:.7}
+.doms button[aria-pressed=true]{background:#ff4f8b;border-color:#ff4f8b}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;padding-block:22px 40px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:22px 24px 18px;border-bottom:1px solid var(--line)}
+.word{font:800 clamp(32px,5vw,50px)/1.05 "Red Hat Display",sans-serif;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;color:var(--mute)}
+.ipa{font-size:17px}
+.pos{font-size:13.5px;border:1px solid var(--line);padding:1px 8px;border-radius:6px}
+.acts{display:flex;gap:8px;align-items:flex-start}
+.btn{font:500 14px "Red Hat Text",sans-serif;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:9px;padding:9px 12px;cursor:pointer;min-height:44px;white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:13px;background:var(--chip);padding:2px 9px;border-radius:999px}
+.vi{padding:18px 24px;background:var(--accbg);border-bottom:1px solid var(--line)}
+.lab{font-size:13.5px;color:var(--mute);margin:0 0 6px}
+.vi .lab{color:var(--acc)}
+.viw{display:flex;flex-wrap:wrap;gap:6px 18px;font:700 clamp(20px,2.6vw,26px)/1.25 "Red Hat Display",sans-serif;color:var(--acc)}
+.viw a{color:inherit;text-decoration:none;cursor:pointer}
+.viw a:hover{text-decoration:underline}
+.senses{padding:18px 24px 22px;margin:0;list-style:none;counter-reset:s}
+.senses li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 8px;padding:10px 0;border-top:1px solid var(--line)}
+.senses li:first-child{border-top:0}
+.senses li::before{content:counter(s);font:800 15px "Red Hat Display";color:var(--mute);padding-top:2px}
+.senses li.hit::before{color:var(--acc)}
+.g{grid-column:2}
+.x{grid-column:2;color:var(--mute);font-style:italic;font-size:15px}
+.st{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}
+.st .tag{font-size:12.5px}
+.empty{padding:40px 24px;color:var(--mute)}
+.more{padding:0 24px 22px}
+.more .lab{margin-top:4px}
+.alts{display:flex;flex-wrap:wrap;gap:6px}
+.alts a{font-size:14.5px;border:1px solid var(--line);padding:4px 10px;border-radius:8px;cursor:pointer;color:var(--ink);text-decoration:none}
+.alts a:hover{border-color:var(--acc)}
+aside{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tabs button{font:500 14px "Red Hat Text",sans-serif;background:none;border:0;color:var(--mute);padding:12px 4px;cursor:pointer;border-bottom:3px solid transparent;min-height:46px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:700}
+.list{list-style:none;margin:0;padding:6px 0;max-height:560px;overflow:auto}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;cursor:pointer;border-left:3px solid transparent}
+.list li:hover,.list li.sel{background:var(--chip);border-left-color:var(--acc)}
+.list .lw{font-weight:700;overflow-wrap:anywhere}
+.list .lv{color:var(--mute);font-size:14px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.note{padding:14px 16px;color:var(--mute);font-size:14.5px}
+.card{padding:20px 16px;text-align:center}
+.card .q{font:800 30px/1.1 "Red Hat Display";overflow-wrap:anywhere}
+.card .a{margin-top:12px;font:700 19px/1.3 "Red Hat Display";color:var(--acc)}
+.card .ag{margin-top:6px;color:var(--mute);font-size:14.5px}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+.grade .btn{padding:8px 4px;font-size:13.5px;white-space:normal}
+.hint{font-size:13.5px;color:var(--mute);margin-top:10px}
+footer{color:var(--mute);font-size:13.5px;padding-bottom:28px}
+footer a{color:inherit}
+.load{display:flex;align-items:center;gap:12px;padding:40px 24px;color:var(--mute)}
+.bar{flex:1;height:6px;background:var(--chip);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){.tb{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1;padding:10px 6px}.doms{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*max(5vw,16px));padding-right:16px}.doms button{flex:none}}
+</style>
+
+<header class="pad"><div class="wrap">
+  <div class="brand"><h1>Engineering Professional Dictionary <span>· EPD</span></h1><div class="stat" id="stat">Đang tải dữ liệu…</div></div>
+  <form class="search" id="f" autocomplete="off">
+    <input id="q" type="search" placeholder="Tra từ Anh hoặc Việt, ví dụ: transistor, điện trở, torque" aria-label="Từ cần tra" enterkeyhint="search">
+    <div class="seg" id="mode" role="group" aria-label="Chiều tra">
+      <button type="button" data-m="auto" aria-pressed="true">Tự động</button>
+      <button type="button" data-m="ev" aria-pressed="false">Anh→Việt</button>
+      <button type="button" data-m="ve" aria-pressed="false">Việt→Anh</button>
+      <button type="button" data-m="ee" aria-pressed="false">Anh→Anh</button>
+    </div>
+  </form>
+  <div class="doms" id="doms" aria-label="Lĩnh vực chuyên ngành"></div>
+</div></header>
+
+<div class="pad"><main class="wrap">
+  <section class="sheet" id="sheet" aria-live="polite"><div class="load"><span>Đang tải từ điển</span><div class="bar"><i id="prog"></i></div></div></section>
+  <aside>
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-t="sug" aria-selected="true">Kết quả</button>
+        <button role="tab" data-t="his" aria-selected="false">Lịch sử</button>
+        <button role="tab" data-t="nb" aria-selected="false">Sổ từ</button>
+        <button role="tab" data-t="rv" aria-selected="false">Ôn tập</button>
+      </div>
+      <div id="pane"></div>
+    </div>
+  </aside>
+</main></div>
+
+<footer class="pad"><div class="wrap">
+  Bản thử nghiệm v0. Dữ liệu: <a href="https://en.wiktionary.org">Wiktionary</a> (CC BY-SA 4.0, trích xuất qua <a href="https://kaikki.org">kaikki.org</a>) và <a href="https://www.wikidata.org">Wikidata</a> (CC0). Thuật ngữ chuyên ngành được ghép tự động, chưa qua thẩm định chuyên gia. Lịch sử, sổ từ và tiến độ ôn tập hiện chỉ lưu trên trình duyệt này.
+</div></footer>
+
+<script>
+{
+const DOMS=[["el","Kỹ thuật điện"],["ee","Điện tử"],["sc","Bán dẫn"],["it","CNTT"],["ai","Trí tuệ nhân tạo"],["rb","Điều khiển & Robot"],["me","Cơ khí"],["au","Ô tô"],["ae","Hàng không vũ trụ"],["mi","Quân sự"],["cv","Xây dựng"],["md","Y tế"],["ec","Kinh tế"]];
+const DN=Object.fromEntries(DOMS);
+const POS={noun:"danh từ",verb:"động từ",adj:"tính từ",adv:"trạng từ",name:"tên riêng",phrase:"cụm từ",prep:"giới từ",pron:"đại từ",num:"số từ",intj:"thán từ",conj:"liên từ",abbrev:"viết tắt",prefix:"tiền tố",suffix:"hậu tố",term:"thuật ngữ"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/\s+/g," ").trim();
+const store={get(k,d){try{const v=localStorage.getItem("epd."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("epd."+k,JSON.stringify(v))}catch(e){}}};
+
+let D=[],headIdx=new Map(),viIdx=new Map(),keys=[],mode="auto",dom=store.get("dom",null),tab="sug",cur=null,results=[];
+let hist=store.get("hist",[]),nb=store.get("nb",{});
+
+function add(map,k,i){if(!k)return;let a=map.get(k);if(!a)map.set(k,a=[]);if(a[a.length-1]!==i)a.push(i)}
+function build(){
+  D.forEach((e,i)=>{
+    const hk=norm(e.w);add(headIdx,hk,i);
+    if(e.l!=="vi")(e.vi||[]).forEach(v=>add(viIdx,norm(v),i));
+  });
+  const ks=new Set([...headIdx.keys(),...viIdx.keys()]);keys=[...ks].sort();
+}
+function prefix(p,lim){let lo=0,hi=keys.length;while(lo<hi){const m=(lo+hi)>>1;keys[m]<p?lo=m+1:hi=m}const out=[];for(let i=lo;i<keys.length&&out.length<lim&&keys[i].startsWith(p);i++)out.push(keys[i]);return out}
+const isVi=s=>/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i.test(s);
+const okDir=(e,m)=>m==="auto"?true:m==="ve"?e.l==="vi":e.l!=="vi";
+function score(e,exact){let s=exact?0:100;if(dom&&(e.d||[]).includes(dom))s-=50;if(e.d&&e.d.length)s-=5;if(e.vi&&e.vi.length)s-=3;s+=e.w.length*.1;return s}
+function search(q){
+  const k=norm(q);if(!k)return[];
+  let m=mode;if(m==="auto"&&isVi(q))m="ve";
+  const seen=new Set(),out=[],raw=q.toLowerCase().replace(/\s+/g," ").trim(),acc=isVi(q);
+  const rawHit=(e,via,pre)=>via==="vi"?(e.vi||[]).some(v=>pre?v.toLowerCase().startsWith(raw):v.toLowerCase()===raw):(pre?e.w.toLowerCase().startsWith(raw):e.w.toLowerCase()===raw);
+  const push=(i,exact,via)=>{if(seen.has(i))return;const e=D[i];if(m!=="auto"&&!(okDir(e,m)||(m==="ve"&&via==="vi")))return;
+    if(acc&&!exact&&!rawHit(e,via,true))return;
+    seen.add(i);out.push({i,exact,via,s:score(e,exact)-(rawHit(e,via,false)?20:0)})};
+  (headIdx.get(k)||[]).forEach(i=>push(i,true,"head"));
+  if(m==="auto"||m==="ve")(viIdx.get(k)||[]).forEach(i=>push(i,true,"vi"));
+  for(const pk of prefix(k,60)){if(pk===k)continue;(headIdx.get(pk)||[]).forEach(i=>push(i,false,"head"));if(m==="auto"||m==="ve")(viIdx.get(pk)||[]).forEach(i=>push(i,false,"vi"))}
+  return out.sort((a,b)=>a.s-b.s).slice(0,80);
+}
+function domTags(e){return(e.d||[]).map(c=>`<span class="tag">${esc(DN[c]||c)}</span>`).join("")}
+function show(i,log){
+  const e=D[i];if(!e)return;cur=i;
+  if(log){hist=[e.w,...hist.filter(w=>w!==e.w)].slice(0,100);store.set("hist",hist)}
+  const saved=!!nb[e.w];
+  const senses=(e.s||[]).map(s=>({...s,hit:dom&&(s.d||[]).includes(dom)})).sort((a,b)=>(b.hit?1:0)-(a.hit?1:0));
+  const same=(headIdx.get(norm(e.w))||[]).filter(j=>j!==i);
+  $("#sheet").innerHTML=`
+  <div class="tb"><div>
+    <h2 class="word">${esc(e.w)}</h2>
+    <div class="meta">${e.ipa?`<span class="ipa">${esc(e.ipa)}</span>`:""}${e.p?`<span class="pos">${esc(POS[e.p]||e.p)}</span>`:""}<span class="pos">${e.l==="vi"?"Việt → Anh":"Anh"}</span></div>
+    ${e.d&&e.d.length?`<div class="tags">${domTags(e)}</div>`:""}
+  </div><div class="acts">
+    ${e.l!=="vi"?`<button class="btn" id="say" type="button" aria-label="Phát âm">🔊 Nghe</button>`:""}
+    <button class="btn ${saved?"on":""}" id="save" type="button">${saved?"Đã lưu":"+ Lưu từ"}</button>
+  </div></div>
+  ${e.vi&&e.vi.length?`<div class="vi"><p class="lab">Tiếng Việt</p><div class="viw">${e.vi.map(v=>`<a data-q="${esc(v)}">${esc(v)}</a>`).join("")}</div>${e.dvi?`<p class="lab" style="margin-top:8px;color:var(--mute)">${esc(e.dvi)}</p>`:""}</div>`:""}
+  ${senses.length?`<ol class="senses">${senses.map(s=>`<li class="${s.hit?"hit":""}"><div class="g">${esc(s.g)}</div>${s.x?`<div class="x">${esc(s.x)}</div>`:""}${s.d&&s.d.length?`<div class="st">${s.d.map(c=>`<span class="tag">${esc(DN[c]||c)}</span>`).join("")}</div>`:""}</li>`).join("")}</ol>`:`<div class="empty">Chưa có định nghĩa tiếng Anh cho mục này.</div>`}
+  ${same.length?`<div class="more"><p class="lab">Mục khác cùng từ</p><div class="alts">${same.slice(0,12).map(j=>`<a data-i="${j}">${esc(D[j].w)} · ${esc(POS[D[j].p]||D[j].p||"")}${D[j].l==="vi"?" (Việt)":""}</a>`).join("")}</div></div>`:""}`;
+  const say=$("#say");if(say)say.onclick=()=>{try{const u=new SpeechSynthesisUtterance(e.w);u.lang="en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}};
+  $("#save").onclick=()=>{if(nb[e.w])delete nb[e.w];else nb[e.w]={i,t:Date.now(),due:0,iv:0,ef:2.5};store.set("nb",nb);show(i,false);if(tab!=="sug")renderPane()};
+  $("#sheet").querySelectorAll("[data-q]").forEach(a=>a.onclick=()=>go(a.dataset.q));
+  $("#sheet").querySelectorAll("[data-i]").forEach(a=>a.onclick=()=>show(+a.dataset.i,true));
+  if(tab==="sug")renderPane();
+}
+function go(q){$("#q").value=q;run(true)}
+function run(pick){
+  const q=$("#q").value;
+  if(!q.trim()){results=browse();renderPane();if(pick&&results[0])show(results[0].i,false);return}
+  results=search(q);renderPane();
+  if(results.length&&(pick||results[0].exact))show(results[0].i,pick);
+  else if(!results.length)$("#sheet").innerHTML=`<div class="empty">Không tìm thấy “${esc(q)}”. Thử gõ không dấu, bỏ bớt chữ cuối, hoặc đổi chiều tra.</div>`;
+}
+function browse(){if(!dom)return[];const out=[];
+  for(let i=0;i<D.length;i++){const e=D[i];if(e.l==="vi"||!(e.d||[]).includes(dom)||!(e.vi&&e.vi.length))continue;
+    const ss=e.s||[],r=ss.length?ss.filter(s=>(s.d||[]).includes(dom)).length/ss.length:1;if(r>=.5)out.push({i,exact:false,r})}
+  return out.sort((a,b)=>b.r-a.r||D[a.i].w.localeCompare(D[b.i].w)).slice(0,300).sort((a,b)=>D[a.i].w.localeCompare(D[b.i].w))}
+function li(i,label){const e=D[i];return`<li data-i="${i}" class="${i===cur?"sel":""}"><span class="lw">${esc(label||e.w)}</span><span class="lv">${esc(e.l==="vi"?(e.s&&e.s[0]?e.s[0].g:""):(e.vi||[]).slice(0,3).join(", "))}</span></li>`}
+function due(){const now=Date.now();return Object.entries(nb).filter(([w,c])=>c.due<=now).sort((a,b)=>a[1].due-b[1].due)}
+function renderPane(){
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
+  const p=$("#pane");let h="";
+  if(tab==="sug"){
+    if(!results.length)h=`<div class="note">${dom?`Chọn một từ trong lĩnh vực ${esc(DN[dom])} hoặc gõ để tra.`:"Gõ từ để tra. Chọn một lĩnh vực ở trên để ưu tiên nghĩa chuyên ngành và xem danh mục thuật ngữ."}</div>`;
+    else h=(!$("#q").value.trim()&&dom?`<div class="note">${results.length>=300?"300+":results.length} thuật ngữ ${esc(DN[dom])} có nghĩa tiếng Việt</div>`:"")+`<ul class="list">${results.map(r=>li(r.i)).join("")}</ul>`;
+  }else if(tab==="his"){
+    h=hist.length?`<ul class="list">${hist.map(w=>{const i=(headIdx.get(norm(w))||[])[0];return i==null?"":li(i)}).join("")}</ul><div class="note"><button class="btn" id="clr" type="button">Xoá lịch sử</button></div>`:`<div class="note">Các từ bạn tra sẽ hiện ở đây.</div>`;
+  }else if(tab==="nb"){
+    const ws=Object.entries(nb).sort((a,b)=>b[1].t-a[1].t);
+    h=ws.length?`<div class="note">${ws.length} từ đã lưu · ${due().length} từ cần ôn hôm nay</div><ul class="list">${ws.map(([w,c])=>li(c.i,w)).join("")}</ul>`:`<div class="note">Bấm “+ Lưu từ” trên một mục để đưa vào sổ từ và ôn tập.</div>`;
+  }else{
+    const d=due();
+    if(!d.length)h=`<div class="note">${Object.keys(nb).length?"Đã ôn xong cho hôm nay.":"Sổ từ đang trống. Lưu vài từ để bắt đầu ôn."}</div>`;
+    else{const[w,c]=d[0],e=D[c.i]||{w,vi:[],s:[]};
+      h=`<div class="card"><div class="hint">Còn ${d.length} thẻ</div><div class="q">${esc(w)}</div><div id="ans" hidden><div class="a">${esc((e.vi||[]).slice(0,4).join(", ")||"")}</div><div class="ag">${esc(e.s&&e.s[0]?e.s[0].g:"")}</div></div>
+      <button class="btn" id="flip" type="button" style="margin-top:16px">Xem nghĩa</button>
+      <div class="grade" id="grade" hidden>${[["0","Quên"],["3","Khó"],["4","Nhớ"],["5","Dễ"]].map(([g,t])=>`<button class="btn" data-g="${g}" type="button">${t}</button>`).join("")}</div>
+      <div class="hint">Lặp lại ngắt quãng: từ càng dễ, lần ôn sau càng xa.</div></div>`}
+  }
+  p.innerHTML=h;
+  p.querySelectorAll("li[data-i]").forEach(l=>l.onclick=()=>show(+l.dataset.i,true));
+  const clr=$("#clr");if(clr)clr.onclick=()=>{hist=[];store.set("hist",hist);renderPane()};
+  const flip=$("#flip");if(flip)flip.onclick=()=>{$("#ans").hidden=false;$("#grade").hidden=false;flip.hidden=true};
+  p.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const[w,c]=due()[0],g=+b.dataset.g;
+    if(g<3){c.iv=0}else{c.iv=c.iv?Math.round(c.iv*c.ef*(g===5?1.3:1)):(g===5?3:1);c.ef=Math.max(1.3,c.ef+0.1-(5-g)*(0.08+(5-g)*0.02))}
+    c.due=Date.now()+(g<3?60e3:c.iv*864e5);store.set("nb",nb);renderPane()});
+}
+function drawDoms(){$("#doms").innerHTML=DOMS.map(([c,n])=>`<button type="button" data-d="${c}" aria-pressed="${dom===c}"><b>${c.toUpperCase()}</b>${esc(n)}</button>`).join("")}
+$("#doms").onclick=ev=>{const b=ev.target.closest("[data-d]");if(!b)return;dom=dom===b.dataset.d?null:b.dataset.d;store.set("dom",dom);drawDoms();tab="sug";run(false);if(cur!=null&&$("#q").value.trim())show(cur,false)};
+$("#mode").onclick=ev=>{const b=ev.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));run(false)};
+document.querySelector(".tabs").onclick=ev=>{const b=ev.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;renderPane()};
+$("#f").onsubmit=ev=>{ev.preventDefault();tab="sug";run(true);$("#q").blur()};
+let tmr;$("#q").oninput=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{tab="sug";run(false)},120)};
+drawDoms();
+
+async function load(){
+  const r=await fetch("dict.json");const total=+r.headers.get("content-length")||0;
+  const rd=r.body&&r.body.getReader?r.body.getReader():null;let txt="";
+  if(rd&&total){const dec=new TextDecoder();let got=0;for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;txt+=dec.decode(value,{stream:true});$("#prog").style.width=Math.min(100,got/total*100)+"%"}txt+=dec.decode()}
+  else txt=await r.text();
+  D=JSON.parse(txt);build();stat("· đang tải thêm thuật ngữ Anh–Anh…");
+  $("#q").value=$("#q").value||"transistor";run(true);
+  try{const t=await(await fetch("terms.json")).json();D=D.concat(t);headIdx=new Map();viIdx=new Map();build();stat("");if(!$("#q").value.trim()||tab==="sug")run(false)}catch(_){stat("")}
+}
+function stat(extra){const nd=D.filter(e=>e.d&&e.d.length).length;$("#stat").textContent=`${D.length.toLocaleString("vi-VN")} mục từ · ${nd.toLocaleString("vi-VN")} thuật ngữ chuyên ngành ${extra}`}
+load().catch(err=>{$("#sheet").innerHTML=`<div class="empty">Không tải được dữ liệu từ điển. Hãy tải lại trang.</div>`;$("#stat").textContent="Lỗi tải dữ liệu"});
+}
+</script>
